@@ -1474,5 +1474,5 @@ addEventListener('pagehide', saveLocal);
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveLocal(); });
 window.__primal = { S, NODES, DINOS, NET, STRUCTS, BM, renderer, scene, camera, TEX: X, heightAt, CAMP, WEAPON, RECIPES, FACILITY, ARROWS, MOOD,
   craft, hitDino, useAction, rest, openAct, closeAct, snapshot, apply, saveLocal, loadLocal, renderBag, toggleBag, pick, attack, shootArrow, pickAimTarget, aimRay,
-  setYaw: v => { yaw = v; }, setPlaying: v => { playing = v; }, sound: SFX };
+  setYaw: v => { yaw = v; }, setPlaying: v => { playing = v; }, resetCd: () => { swingCd = 0; swing = 0; }, sound: SFX };
 })();

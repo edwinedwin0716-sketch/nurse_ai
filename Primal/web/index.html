@@ -18,7 +18,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bar i{position:absolute;inset:0;width:100%;transform-origin:left;transition:transform .2s}
 .bar span{position:absolute;left:6px;top:-1px;font-size:10px;font-weight:700;text-shadow:0 1px 2px #000}
 .hp i{background:linear-gradient(90deg,#d84a4a,#ff7a6b)}.food i{background:linear-gradient(90deg,#c98a2b,#f2c35b)}.sta i{background:linear-gradient(90deg,#3d9b6b,#7bd88f)}
-.topr{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));display:flex;gap:6px;align-items:center}
+.topr{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:66vw}
+@media (max-width:520px){.tofr,.topr .chip{font-size:12px;padding:5px 9px}.bars .bar{width:130px}}
 .chip{background:var(--panel);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;box-shadow:inset 0 0 0 1px var(--line);border:0}
 #soundBtn{padding:6px 10px;font-size:15px}
 .prompt{position:fixed;left:50%;top:58%;transform:translateX(-50%);background:var(--panel);border-radius:12px;padding:7px 14px;font-size:14px;font-weight:700;display:none;pointer-events:none;white-space:nowrap}
@@ -43,7 +44,7 @@ body.mobile .touch{display:block}
 .tb.on{background:rgba(123,216,143,.35)}
 .lefttip{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(90px,calc(env(safe-area-inset-bottom) + 84px));font-size:11.5px;color:var(--sub);pointer-events:none}
 /* 패널 */
-.panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px);overflow:auto;background:rgba(18,24,20,.95);border-radius:20px;box-shadow:inset 0 0 0 1px var(--line),0 20px 60px rgba(0,0,0,.5);padding:18px;display:none;z-index:20}
+.panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px);overflow:auto;background:rgba(14,20,16,.98);border-radius:20px;box-shadow:inset 0 0 0 1px var(--line),0 20px 60px rgba(0,0,0,.5);padding:18px;display:none;z-index:20}
 .panel.on{display:block}
 .panel h2{margin:0 0 4px;font-size:20px}.panel h3{margin:16px 0 8px;font-size:14px;color:var(--sub)}
 .close{position:absolute;right:12px;top:12px;border:0;background:rgba(255,255,255,.1);border-radius:50%;width:34px;height:34px;font-size:16px}
