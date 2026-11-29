@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0e1a14">
-<title>원시섬 0.3</title>
+<title>원시섬 0.4</title>
 <style>
 :root{--ink:#f3efe4;--sub:#c9c2ad;--panel:rgba(20,26,22,.82);--line:rgba(255,255,255,.14);--accent:#f0a93b;--good:#7bd88f;--bad:#ff6b6b;--blue:#6fb6ff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -20,13 +20,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hp i{background:linear-gradient(90deg,#d84a4a,#ff7a6b)}.food i{background:linear-gradient(90deg,#c98a2b,#f2c35b)}.sta i{background:linear-gradient(90deg,#3d9b6b,#7bd88f)}
 .topr{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));display:flex;gap:6px;align-items:center}
 .chip{background:var(--panel);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;box-shadow:inset 0 0 0 1px var(--line);border:0}
+#soundBtn{padding:6px 10px;font-size:15px}
 .prompt{position:fixed;left:50%;top:58%;transform:translateX(-50%);background:var(--panel);border-radius:12px;padding:7px 14px;font-size:14px;font-weight:700;display:none;pointer-events:none;white-space:nowrap}
 .toast{position:fixed;left:50%;top:18%;transform:translateX(-50%);display:flex;flex-direction:column;gap:4px;align-items:center;pointer-events:none}
 .toast div{background:var(--panel);border-radius:10px;padding:6px 12px;font-size:13.5px;font-weight:700;animation:fade 2.6s forwards}
 @keyframes fade{0%{opacity:0;transform:translateY(6px)}10%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
 .hotbar{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px}
 .slot{width:54px;height:54px;border-radius:14px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--line);border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;position:relative}
-.slot small{font-size:9.5px;font-weight:700;color:var(--sub)}
+.slot small{font-size:9.5px;font-weight:700;color:var(--sub);max-width:50px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .slot.on{box-shadow:inset 0 0 0 2px var(--accent),0 0 14px rgba(240,169,59,.4)}
 .slot .k{position:absolute;left:5px;top:2px;font-size:9px;color:var(--sub)}
 .cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 0 1.5px rgba(0,0,0,.35);pointer-events:none}
@@ -42,19 +43,59 @@ body.mobile .touch{display:block}
 .tb.on{background:rgba(123,216,143,.35)}
 .lefttip{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(90px,calc(env(safe-area-inset-bottom) + 84px));font-size:11.5px;color:var(--sub);pointer-events:none}
 /* 패널 */
-.panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px);overflow:auto;background:rgba(18,24,20,.95);border-radius:20px;box-shadow:inset 0 0 0 1px var(--line),0 20px 60px rgba(0,0,0,.5);padding:18px;display:none}
+.panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px);overflow:auto;background:rgba(18,24,20,.95);border-radius:20px;box-shadow:inset 0 0 0 1px var(--line),0 20px 60px rgba(0,0,0,.5);padding:18px;display:none;z-index:20}
 .panel.on{display:block}
 .panel h2{margin:0 0 4px;font-size:20px}.panel h3{margin:16px 0 8px;font-size:14px;color:var(--sub)}
 .close{position:absolute;right:12px;top:12px;border:0;background:rgba(255,255,255,.1);border-radius:50%;width:34px;height:34px;font-size:16px}
 .inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}
 .it{background:rgba(255,255,255,.06);border-radius:12px;padding:8px 4px;text-align:center;font-size:12px}
 .it b{display:block;font-size:22px}
+.it i{font-style:normal;opacity:.8}
+.it.eq{box-shadow:inset 0 0 0 1.5px var(--accent)}
 .recipe{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.05);margin-bottom:6px}
 .recipe .e{font-size:24px;width:34px;text-align:center}
 .recipe .t{flex:1;min-width:0;font-size:13px}.recipe .t b{font-size:14.5px;display:block}
 .recipe .t small{color:var(--sub)}
 .recipe button{border:0;border-radius:10px;padding:8px 12px;background:var(--accent);color:#1d1406;font-weight:800;font-size:13px}
 .recipe button:disabled{opacity:.35}
+.nok{color:var(--good)}.nno{color:#ff9b8f}
+.chips{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
+.chipbtn{border:0;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.08)}
+.chipbtn.on{background:var(--accent);color:#1d1406}
+/* 도감 */
+.guide{background:rgba(255,255,255,.05);border-radius:12px;padding:9px 11px;margin-bottom:6px}
+.guide .gh{display:flex;align-items:center;gap:8px;font-size:15px}
+.guide .mood{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.12)}
+.guide .mood.angry{background:rgba(255,107,107,.28);color:#ffbcb3}
+.guide .mood.guard{background:rgba(240,169,59,.28);color:#ffdcaa}
+.guide .mood.calm{background:rgba(123,216,143,.22);color:#c8f0d2}
+.guide .mood.shy{background:rgba(111,182,255,.22);color:#cfe4ff}
+.guide .gs{font-size:11.5px;color:var(--sub);margin-top:3px}
+.guide .gd{font-size:12.5px;margin-top:4px;line-height:1.5}
+/* 시설 상호작용 */
+.actrow{display:block;width:100%;text-align:left;border:0;background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px;margin-bottom:6px}
+.actrow b{font-size:15px}.actrow small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
+.actrow:active{background:rgba(240,169,59,.3)}
+.actrow:disabled{opacity:.4}
+/* 저장·서버 */
+.nstate{font-size:14px;font-weight:700;margin-bottom:10px}
+.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.ngrid div{background:rgba(255,255,255,.06);border-radius:10px;padding:8px 10px}
+.ngrid small{display:block;color:var(--sub);font-size:11px}
+.ngrid b{font-size:14px}
+.nbtns{display:flex;flex-direction:column;gap:6px}
+.nbtns button,.nwide{border:0;border-radius:12px;padding:11px;font-weight:800;font-size:14px;background:rgba(255,255,255,.1)}
+.nbtns button:first-child{background:var(--accent);color:#1d1406}
+.nwide{width:100%;margin-top:6px;background:rgba(255,255,255,.1)}
+.ncheck{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--sub);margin:12px 0}
+.nhint{font-size:12.5px;color:var(--sub);line-height:1.55;margin:6px 0}
+.fbtext{width:100%;height:110px;background:rgba(0,0,0,.35);color:var(--ink);border:0;border-radius:10px;padding:10px;font-family:ui-monospace,monospace;font-size:12px;margin-top:6px;-webkit-user-select:text;user-select:text}
+/* 떠오르는 글씨·다쳤을 때 화면 */
+#floats{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.ft{position:fixed;transform:translate(-50%,-50%);font-weight:900;font-size:15px;text-shadow:0 2px 4px #000,0 0 8px rgba(0,0,0,.6);pointer-events:none;white-space:nowrap}
+.ft.hit{color:#ffd27a}.ft.hurt{color:#ff8071}.ft.gain{color:#9fe08a}.ft.crit{color:#fff;font-size:18px}
+body.hurt::after{content:'';position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 40px rgba(180,20,20,.55);animation:hpulse 1.6s infinite;z-index:6}
+@keyframes hpulse{50%{opacity:.5}}
 /* 처음 화면 */
 .title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(800px 500px at 50% 30%,rgba(240,169,59,.18),transparent),linear-gradient(#0e1a14cc,#0e1a14f2);text-align:center;padding:20px}
 .title{overflow-y:auto}
@@ -66,7 +107,7 @@ body.mobile .touch{display:block}
 .tbtn.ghost{background:rgba(255,255,255,.1);color:var(--ink)}
 .keys{font-size:12.5px;color:var(--sub);line-height:1.7}
 .keys kbd{background:rgba(255,255,255,.12);border-radius:5px;padding:1px 6px;font-family:inherit;color:var(--ink)}
-.dead{position:fixed;inset:0;background:rgba(60,0,0,.55);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.dead{position:fixed;inset:0;background:rgba(60,0,0,.55);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:30}
 .dead.on{display:flex}
 .players{position:fixed;left:max(12px,env(safe-area-inset-left));top:68px;font-size:12px;font-weight:700;color:var(--ink);pointer-events:none;line-height:1.5;background:var(--panel);border-radius:999px;padding:3px 10px}.players:empty{display:none}
 .label{position:fixed;transform:translate(-50%,-100%);font-size:12px;font-weight:700;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:8px;pointer-events:none;white-space:nowrap}
@@ -90,7 +131,8 @@ body.building .bmbar{display:flex}
   <div class="players" id="players"></div>
   <div class="topr">
     <span class="chip" id="clock">1일차 · 낮</span>
-    <button class="chip" id="netBtn">☁️ 로그인</button>
+    <button class="chip" id="soundBtn" title="소리 켜짐">🔊</button>
+    <button class="chip" id="netBtn">💾 로컬</button>
     <button class="chip" id="bagBtn">🎒 가방</button>
   </div>
   <div class="cross" id="cross"></div>
@@ -109,6 +151,7 @@ body.building .bmbar{display:flex}
     </div>
   </div>
 </div>
+<div id="floats"></div>
 
 <div class="panel" id="bag">
   <button class="close" id="bagClose">✕</button>
@@ -116,13 +159,25 @@ body.building .bmbar{display:flex}
   <div id="bagBody"></div>
 </div>
 
+<div class="panel" id="act">
+  <button class="close" id="actClose">✕</button>
+  <h2 id="actTitle">시설</h2>
+  <div id="actBody"></div>
+</div>
+
+<div class="panel" id="net">
+  <button class="close" id="netClose">✕</button>
+  <h2>☁️ 저장 · 서버</h2>
+  <div id="netBody"></div>
+</div>
+
 <div class="title" id="title">
   <h1>원시섬</h1>
-  <p>공룡과 고생물 14종이 사는 낯선 섬, 누군가 버리고 간 캠프에서 눈을 떴어요. 재료를 모아 도구를 만들고, 대장간과 제단을 세우고, 살아남으세요.</p>
+  <p>공룡과 고생물 14종이 사는 낯선 섬, 누군가 버리고 간 캠프에서 눈을 떴어요. 성향이 다른 공룡을 사냥하고, 대장간·제단·움막을 세우고, 밤을 넘기세요.</p>
   <button class="tbtn" id="startBtn">시작하기</button>
   <button class="tbtn ghost" id="qBtn">🎨 그래픽</button>
-  <button class="tbtn ghost" id="loginBtn">☁️ 구글로 로그인 (저장·같이 하기)</button>
-  <div class="keys" id="keysHelp"><kbd>W A S D</kbd> 이동 · <kbd>마우스</kbd> 둘러보기 · <kbd>Shift</kbd> 달리기 · <kbd>Space</kbd> 점프<br><kbd>클릭</kbd> 치기 · <kbd>오른쪽 클릭</kbd> 조준 · <kbd>E</kbd> 줍기·굽기·시설 쓰기 · <kbd>Tab</kbd> 가방(만들기·짓기) · <kbd>1~5</kbd> 손에 들기<br><span style="font-size:11.5px">0.3: 대장간 · 작업대 · 뗏목 · 짚 움막 · 물고기 건조대 · 석조 제단 · 야자수 · 고사리 · 현무암 바위 + 프테라노돈·매머드·파라사우롤로푸스·안킬로사우루스·벨로시랩터·디메트로돈·스피노사우루스·스밀로돈</span></div>
+  <button class="tbtn ghost" id="loginBtn">💾 저장 · 서버 설정</button>
+  <div class="keys" id="keysHelp"><kbd>W A S D</kbd> 이동 · <kbd>마우스</kbd> 둘러보기 · <kbd>Shift</kbd> 달리기 · <kbd>Space</kbd> 점프<br><kbd>클릭</kbd> 치기·쏘기 · <kbd>오른쪽 클릭</kbd> 조준 · <kbd>E</kbd> 줍기·시설 쓰기 · <kbd>Tab</kbd> 가방(만들기·짓기·도감) · <kbd>1~6</kbd> 손에 들기<br><span style="font-size:11.5px">0.4: 무기 7종(돌도끼·뼈 몽둥이·돌창·활과 화살·뿔 도끼·뼈 창·강철 도끼) · 공룡 성향(도망·비선공·반격·선공) · 시설에서 고르는 상호작용 · 절차적 효과음 · 저장 v4 · 클라우드 동기화</span></div>
   <p style="font-size:12px">진행 상황은 이 기기에 자동 저장돼요. 구글로 로그인하면 다른 기기에서도 이어서 하고, 친구와 같은 섬에서 만나요.</p>
 </div>
 
@@ -130,18 +185,22 @@ body.building .bmbar{display:flex}
 
 <div class="dead" id="dead">
   <h2 style="margin:0;font-size:28px">쓰러졌어요…</h2>
-  <p style="margin:0;color:#ffd">가진 재료의 절반을 잃었어요. 천막이 있으면 그곳에서 깨어나요.</p>
+  <p style="margin:0;color:#ffd">가진 재료의 절반을 잃었어요. 움막·천막이 있으면 그곳에서 깨어나요.</p>
   <button class="tbtn" id="reviveBtn">다시 일어나기</button>
 </div>
 
 <script src="three.min.js"></script>
 <script>
 // 서버(Firebase) 설정: 비어 있으면 로그인·온라인 없이 이 기기에만 저장한다.
+//   Firebase 콘솔 > 프로젝트 설정 > 내 앱의 firebaseConfig 를 아래에 넣거나,
+//   게임 안의 ☁️ 저장·서버 창에서 붙여 넣어도 된다(그 값은 이 기기에만 저장됨).
+//   예: window.FIREBASE_CONFIG = { apiKey: "...", authDomain: "...", databaseURL: "...", projectId: "...", appId: "..." };
 window.FIREBASE_CONFIG = null;
 </script>
 <script src="textures.js"></script>
 <script src="assets.js"></script>
 <script src="models.js"></script>
+<script src="audio.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

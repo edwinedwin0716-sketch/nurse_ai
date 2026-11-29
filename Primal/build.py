@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""원시섬 0.3: web/index.html + three.min.js(3D 그리기, MIT) + textures.js(절차적 PBR) + assets.js(STL 모형) + models.js + game.js 를 한 파일 HTML로 묶는다.
+"""원시섬 0.4: web/index.html + three.min.js(3D 그리기, MIT) + textures.js(절차적 PBR) + assets.js(STL 모형)
+                + models.js + audio.js(절차적 소리) + game.js 를 한 파일 HTML로 묶는다.
 
     python3 Primal/build.py      → dist/원시섬.html (웹앱·Windows·실험 서버), android/assets/index.html,
-                                   Primal-Local-0.3.zip (실험 서버 꾸러미)
+                                   Primal-Local-0.4.zip (실험 서버 꾸러미)
 """
 import os, re, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TAG = '<script src="three.min.js"></script>'
-SCRIPTS = ('textures.js', 'assets.js', 'models.js', 'game.js')
-VERSION = '0.3'
+SCRIPTS = ('textures.js', 'assets.js', 'models.js', 'audio.js', 'game.js')
+VERSION = '0.4'
 
 
 def main():
